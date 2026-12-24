@@ -1,7 +1,7 @@
 # CareerForge
 ### Career Development & Opportunity Management System
 
-**Take control of your career journey. Track your skills, explore opportunities, manage applications, and stay prepared for every interview — all from one desktop application.**
+**A Java desktop application for organising skills, opportunities, applications, and interview preparation in one place.**
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk" alt="Java 21">
@@ -12,241 +12,131 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Shivam-044/Career-Development-Opportunity-Management-System">
-    <strong>View Repository</strong>
-  </a>
+  <a href="https://github.com/Shivam-044/Career-Development-Opportunity-Management-System"><strong>View Repository</strong></a>
 </p>
 
 ---
 
-## 📌 Overview
+## Overview
 
-**CareerForge** is a JavaFX-based desktop application designed to simplify and organise the placement preparation journey.
+CareerForge is a JavaFX desktop application for managing the practical parts of a placement-preparation workflow. It brings student details, technical skills, company records, opportunities, applications, and interview rounds into one workspace.
 
-Instead of managing career information across spreadsheets, notes, and separate applications, CareerForge brings the essentials together in one centralised workspace.
+The application uses Java 21, JavaFX, JDBC, and MySQL. Its layered design separates the interface, business services, data-access interfaces, and JDBC persistence.
 
-From maintaining your student profile and tracking technical skills to monitoring company opportunities, applications, and interview rounds, the application helps you stay organised throughout your job preparation journey.
+> **Scope:** CareerForge is an information-management tool. It does not scrape job portals, automatically submit applications, or contact recruiters.
 
-The application uses **Java 21, JavaFX, JDBC, and MySQL** with a layered architecture that separates the user interface, business logic, and database operations.
+## Screenshots
 
-> **Important:** CareerForge is an information management tool. It does not scrape job portals, automatically submit applications, or contact recruiters.
+The repository includes screenshots of the main application areas.
 
----
+| Dashboard | Profile |
+|---|---|
+| ![CareerForge dashboard](career-development-opportunity-management-system/docs/screenshots/Dashboard.png.png) | ![Student profile](career-development-opportunity-management-system/docs/screenshots/My%20Profile.png.png) |
 
-## ✨ Key Features
+| Skills | Opportunities |
+|---|---|
+| ![Skills](career-development-opportunity-management-system/docs/screenshots/Skills.png.png) | ![Opportunities](career-development-opportunity-management-system/docs/screenshots/Opportunities.png.png) |
+
+| Applications | Interviews |
+|---|---|
+| ![Applications](career-development-opportunity-management-system/docs/screenshots/Application.png.png) | ![Interviews](career-development-opportunity-management-system/docs/screenshots/Interviews.png.png) |
+
+| Companies | Reports |
+|---|---|
+| ![Companies](career-development-opportunity-management-system/docs/screenshots/Companies.png.png) | ![Reports](career-development-opportunity-management-system/docs/screenshots/Reports.png.png) |
+
+## Key Features
 
 | Feature | Description |
 |---|---|
-| 👤 Student Profile | Maintain academic information and personal details with validation. |
-| 🧠 Skill Tracker | Record technical skills, proficiency levels, and learning status. |
-| 🏢 Company Management | Maintain a structured list of companies you are targeting. |
-| 🎯 Opportunity Management | Track job roles, eligibility criteria, required skills, source links, and application deadlines. |
-| 📋 Application Tracker | Manage applications through a controlled status workflow, with duplicate protection and detailed application views. |
-| 🎤 Interview Management | Record interview rounds, schedules, modes, results, and feedback. |
-| 📊 Interactive Dashboard | View application statistics, status distribution, skill progress, upcoming interviews, and approaching deadlines. |
-| 🔔 Smart Reminders | Get reminders for interviews and deadlines occurring within the next seven days. |
-| 🌗 Dual Themes | Switch instantly between light and dark themes, with preferences remembered. |
-| 🔎 Search & Filters | Find and organise records using search and filtering options. |
-| 📈 Reports & Analytics | Visualise application and interview information through charts. |
-| 📤 CSV Export | Export application and interview records into CSV files compatible with Microsoft Excel. |
-| ♿ Accessibility | Enable reduced motion to disable page transitions and animated numbers. |
+| Student profile | Maintain academic and personal details with validation. |
+| Skill tracker | Record technical skills, proficiency, and learning status. |
+| Company management | Maintain a structured list of target companies. |
+| Opportunity management | Track roles, eligibility, required skills, source links, and deadlines. |
+| Application tracker | Manage applications through a controlled status workflow with duplicate protection. |
+| Interview management | Record interview rounds, schedules, modes, outcomes, and feedback. |
+| Dashboard | Review application statistics, skill progress, upcoming interviews, and approaching deadlines. |
+| Reminders | Surface interviews and deadlines occurring within the next seven days. |
+| Themes | Switch between light and dark themes with remembered preferences. |
+| Search and filters | Find and organise records across supported pages. |
+| Reports and CSV export | Visualise application/interview information and export records. |
+| Accessibility | Enable reduced motion to disable page transitions and animated counters. |
 
----
-
-## 🛠️ Technology Stack
-
-CareerForge is built using a Java-based desktop architecture.
+## Technology Stack
 
 | Layer | Technology |
 |---|---|
-| Programming Language | Java 21 |
-| Desktop Interface | JavaFX 21 |
-| UI Design | FXML and CSS |
+| Language | Java 21 |
+| Desktop UI | JavaFX 21, FXML, CSS |
 | Database | MySQL 8.0.16+ |
-| Database Connectivity | JDBC |
-| JDBC Driver | MySQL Connector/J |
-| Build & Dependency Management | Maven |
-| Unit Testing | JUnit 5 |
-| Data Export | CSV |
+| Connectivity | JDBC, MySQL Connector/J |
+| Build | Maven |
+| Tests | JUnit 5 |
 
----
-
-## 🏗️ Application Architecture
-
-CareerForge follows a layered architecture to maintain separation of concerns, improve maintainability, and simplify future development.
+## Architecture
 
 ```text
-              JavaFX Interface
-               (FXML + CSS)
-                    |
-                    ▼
-             FX Controllers
-                    |
-                    ▼
-               Services
-          (Business Logic)
-                    |
-                    ▼
-              DAO Interfaces
-                    |
-                    ▼
-             JDBC DAO Layer
-                    |
-                    ▼
-                 MySQL
+JavaFX (FXML + CSS)
+        |
+        v
+FX Controllers
+        |
+        v
+Services (business rules)
+        |
+        v
+DAO interfaces
+        |
+        v
+JDBC implementations
+        |
+        v
+MySQL
 ```
 
-### Package Responsibilities
+The JavaFX layer uses `FxTaskRunner` to execute service/database work off the JavaFX Application Thread and apply results back on the UI thread.
 
-| Package | Responsibility |
-|---|---|
-| `fx` | Application entry point and launcher for packaged builds. |
-| `fx.controller` | Page and dialog controllers. Handles UI interactions without SQL or business rules. |
-| `fx.components` | Reusable JavaFX UI components. |
-| `fx.support` | Themes, animations, dialogs, toasts, background tasks, and supporting utilities. |
-| `fx.navigation` | Page navigation and application flow. |
-| `service` | Validation, duplicate checks, application status transitions, and dashboard metrics. |
-| `dao` | DAO interfaces defining database operations. |
-| `dao.jdbc` | JDBC implementations containing database queries and SQL operations. |
-| `model` | Domain entities with encapsulated fields and validating setters. |
-| `enums` | Application-specific enumerations. |
-| `export` | Data export interfaces and CSV implementations. |
-| `config` | Database configuration, connection factory, and dependency wiring. |
-| `ui`, `controller`, `Main` | Previous Swing implementation retained as a fallback. |
+See [the JavaFX migration notes](career-development-opportunity-management-system/docs/javafx-migration.md), [database documentation](career-development-opportunity-management-system/database/README.md), and the `docs` directory for more detail.
 
-### Non-Blocking Database Operations
-
-Database operations are executed through a background task mechanism (`FxTaskRunner`).
-
-Their results are then applied on the JavaFX Application Thread, keeping the interface responsive during database operations.
-
-For details about the JavaFX migration and its verification, see [`docs/javafx-migration.md`](docs/javafx-migration.md).
-
-Architecture diagrams and database documentation are available in the [`docs`](docs) directory.
-
----
-
-## 🔄 Application Status Workflow
-
-CareerForge uses a controlled application status workflow to maintain consistency when tracking placement applications.
-
-```text
-                    ┌─────────────┐
-                    │   Applied   │
-                    └──────┬──────┘
-                           │
-                           ▼
-                    ┌─────────────┐
-                    │ Assessment  │
-                    └──────┬──────┘
-                           │
-                           ▼
-                    ┌─────────────┐
-                    │  Interview  │
-                    └──────┬──────┘
-                           │
-                           ▼
-                    ┌─────────────┐
-                    │    Offer    │
-                    └─────────────┘
-
-       Applications can also move to:
-             Rejected / Withdrawn
-```
-
-### Supported Transitions
-
-- Applied → Assessment, Interview, Offer, Rejected, or Withdrawn
-- Assessment → Interview, Offer, Rejected, or Withdrawn
-- Interview → Offer, Rejected, or Withdrawn
-
-**Offer, Rejected, and Withdrawn are final states.**
-
-For accidental status changes, the Applications page provides a **Correct Status** option. This is an intentional override that bypasses the normal transition rules.
-
-### Additional Business Rules
-
-- Applications can only be created for open opportunities whose deadlines have not passed.
-- Saving an open opportunity with an expired deadline prompts the user to keep it open or mark it closed.
-- Interviews can only be added to applications that are still in progress.
-- Archived companies and opportunities remain in the database, preserving historical application records.
-
----
-
-## 🚀 Getting Started
-
-Follow these instructions to run CareerForge locally.
+## Getting Started
 
 ### Prerequisites
 
-Make sure the following software is installed:
+- JDK 21
+- Maven 3.9+
+- MySQL Server 8.0.16+
 
-| Requirement | Version |
-|---|---|
-| JDK | 21 |
-| Maven | 3.9+ |
-| MySQL Server | 8.0.16+ |
-| MySQL Workbench | Optional |
-
-Verify your installations:
+Verify the tools:
 
 ```powershell
 java -version
-javac -version
 mvn -v
 ```
 
-Both Java commands should report version 21.
-
-> JavaFX dependencies are downloaded automatically through Maven. No manual JavaFX installation is required.
-
-### 1. Clone the Repository
+### 1. Clone and enter the Maven project
 
 ```bash
 git clone https://github.com/Shivam-044/Career-Development-Opportunity-Management-System.git
+cd Career-Development-Opportunity-Management-System/career-development-opportunity-management-system
 ```
 
-Navigate into the project:
+**Important:** The Maven `pom.xml`, `src`, `database`, and `config` directories are inside `career-development-opportunity-management-system`. Run the following Maven commands from that directory, not from the repository root.
 
-```bash
-cd Career-Development-Opportunity-Management-System
-```
+### 2. Create the database
 
-### 2. Create the Database
+Use MySQL Workbench or another MySQL client to run the scripts from the nested project directory:
 
-Open MySQL Workbench or another MySQL client and execute the following scripts in order:
+1. `database/schema.sql` — creates the database and tables.
+2. `database/setup-user.sql` — creates the restricted application user. Replace the example `CHANGE_ME` password before running it.
+3. `database/sample-data.sql` — optional synthetic demo records.
 
-| Script | Purpose |
-|---|---|
-| `database/schema.sql` | Creates the `student_placement_tracker` database and its tables. Safe to execute again. |
-| `database/setup-user.sql` | Creates the restricted `tracker_app` database user. |
-| `database/sample-data.sql` | Optional script that inserts synthetic demo records, including a demo student profile. |
+The application uses the `tracker_app` account rather than the MySQL `root` account.
 
-**Important:** Before running `setup-user.sql`, replace `CHANGE_ME` with a password of your choice.
+### 3. Configure database access
 
-CareerForge connects using the `tracker_app` account, which has database access limited to reading and writing the application database. The application does not use the MySQL `root` account.
+Copy `config/application.properties.example` to `config/application.properties` and set your local database credentials. The real credentials file is ignored by Git.
 
-### 3. Configure Database Connectivity
-
-You can configure the database connection using either a properties file or environment variables.
-
-**Option A — Properties File**
-
-1. Copy `config/application.properties.example`.
-2. Rename the copied file to `application.properties`.
-3. Enter your database credentials.
-
-For an installed application, the configuration can also be placed at:
-
-```text
-%USERPROFILE%\.careerforge\application.properties
-```
-
-The actual configuration file is ignored by Git.
-
-**Option B — Environment Variables**
-
-In PowerShell:
+Alternatively, set environment variables in PowerShell:
 
 ```powershell
 $env:DB_URL = "jdbc:mysql://localhost:3306/student_placement_tracker"
@@ -254,220 +144,63 @@ $env:DB_USER = "tracker_app"
 $env:DB_PASSWORD = "your-password"
 ```
 
-Additional configuration details:
+### 4. Compile and run
 
-- `DB_URL` is optional and defaults to the local MySQL server on port `3306`.
-- Environment variables take precedence over the properties file.
-- `TRACKER_CONFIG` can be used to change the settings file location.
-- Use **Settings → Test Connection** inside the application to verify connectivity.
+From `career-development-opportunity-management-system/`:
 
-### 4. Run the Application
-
-From the root project directory:
-
-```powershell
-mvn clean compile
+```bash
+mvn clean test
 mvn javafx:run
 ```
 
-### 5. Build a Runnable JAR
+### 5. Package
 
-```powershell
+```bash
 mvn clean package
 ```
 
-Run the generated JAR:
+The generated JAR and Windows packaging scripts are documented in the nested project directory. JavaFX packaging is platform-sensitive; build on the operating system where the application will run.
 
-```powershell
-java -jar target/career-development-opportunity-management-system-1.0.0.jar
-```
+## Application status workflow
 
-> **Platform note:** The JAR contains JavaFX dependencies for the operating system it was built on. Build it on the same operating system where you intend to run it. The MySQL database is not bundled with the JAR.
->
-> Run it from the project directory so it can locate `config/application.properties`, or configure the required environment variables.
-
-### 6. Create a Windows Application
-
-CareerForge includes a Windows packaging script.
-
-**Generate a portable application folder:**
-
-```powershell
-.\scripts\package-windows.ps1
-```
-
-**Generate a Windows installer:**
-
-```powershell
-.\scripts\package-windows.ps1 -Type exe
-```
-
-The installer option requires **WiX Toolkit 3.x** to be available on your system PATH.
-
-Generated packages are saved in:
+Applications follow controlled transitions:
 
 ```text
-dist/
+Applied -> Assessment -> Interview -> Offer
+    \           \             \-> Rejected
+     \           \--------------> Withdrawn
+      \--------------------------> Rejected / Withdrawn
 ```
 
-### 7. Run the Legacy Swing Version
+Offer, Rejected, and Withdrawn are final states in the normal workflow. The application also provides a deliberate correction action for accidental status changes.
 
-The previous Swing interface is retained as a fallback.
+## Testing
 
-```powershell
-mvn exec:java "-Dexec.mainClass=com.studenttracker.Main"
-```
+The project uses JUnit 5. Run the test suite from the nested Maven project directory:
 
----
-
-## 🧪 Running Tests
-
-CareerForge uses **JUnit 5** for automated testing.
-
-Run the complete test suite:
-
-```powershell
+```bash
 mvn test
 ```
 
-### Test Coverage
+The JavaFX migration notes describe the checks performed during development and identify runtime verification that still needs to be performed against the real JavaFX artifacts.
 
-The tests cover:
-
-- Input validation and business rules.
-- Application status transitions.
-- Service-layer functionality.
-- Dashboard calculations and counts.
-- CSV export functionality.
-- Database configuration loading.
-- User-facing error messages.
-- Reminder generation.
-- FXML and controller contract validation.
-
-Tests use in-memory DAOs where applicable. They do not require a running MySQL database or initialise the JavaFX toolkit.
-
----
-
-## 💻 Using CareerForge
-
-### Themes
-Switch between light and dark themes using the sun/moon button in the application header or through Settings. Your selected theme is remembered.
-
-### Search
-Use the header search field to filter records on the current page. It is automatically hidden on pages where search is not applicable.
-
-### Reminders
-The notification bell displays upcoming interviews and opportunity deadlines within the next seven days. Selecting a reminder navigates to the relevant record. Reminders can also be dismissed.
-
-Reminders are displayed while the application is running; they are not operating-system notifications.
-
-### Accessibility
-Navigate to **Settings → Accessibility** and enable Reduce Motion to disable page transitions and animated numbers.
-
----
-
-## 📁 Project Structure
+## Project structure
 
 ```text
 career-development-opportunity-management-system/
-│
-├── config/
-│   └── application.properties.example
-│
-├── database/
-│   ├── schema.sql
-│   ├── setup-user.sql
-│   └── sample-data.sql
-│
-├── docs/
-│   ├── diagrams
-│   ├── javafx-migration.md
-│   └── future-features.md
-│
-├── scripts/
-│   └── package-windows.ps1
-│
+├── database/       # Schema, setup-user, and optional sample data
+├── docs/           # Architecture, migration notes, and screenshots
+├── config/         # Example application configuration
+├── scripts/        # Windows packaging helpers
 ├── src/
-│   ├── main/
-│   │   ├── java/com/studenttracker/
-│   │   │   ├── fx/
-│   │   │   ├── config/
-│   │   │   ├── dao/
-│   │   │   ├── dao/jdbc/
-│   │   │   ├── enums/
-│   │   │   ├── exception/
-│   │   │   ├── export/
-│   │   │   ├── model/
-│   │   │   ├── service/
-│   │   │   ├── util/
-│   │   │   ├── ui/
-│   │   │   ├── controller/
-│   │   │   └── Main.java
-│   │   │
-│   │   └── resources/com/studenttracker/fx/
-│   │       ├── view/
-│   │       ├── view/dialogs/
-│   │       ├── css/
-│   │       └── assets/
-│   │
-│   └── test/
-│       └── java/com/studenttracker/
-│
-├── pom.xml
-└── README.md
+│   ├── main/       # Java source and JavaFX resources
+│   └── test/       # JUnit tests
+└── pom.xml         # Maven build
 ```
 
----
+## Limitations
 
-## ⚠️ Known Limitations
-
-CareerForge focuses on individual placement preparation and currently has the following limitations:
-
-1. **Single-user application:** Designed for one student profile. No login or multi-user authentication is implemented.
-2. **Local data access:** Anyone with access to the computer and database account can access the stored information.
-3. **Reminder system:** Reminders are derived from interview schedules and opportunity deadlines. They appear only while the application is running. Custom reminders are planned but not implemented.
-4. **Database connections:** Connections are opened per operation. This is sufficient for the current application scale; a connection pool would be a future improvement.
-5. **Skill matching:** Required skills are entered as a comma-separated list. Automated matching and scoring against the student's skills are not implemented.
-6. **Interview rounds:** Interview rounds are stored as names, such as `Technical Round 1`, rather than numeric round identifiers.
-
-For planned enhancements and future development considerations, see [`docs/future-features.md`](docs/future-features.md).
-
----
-
-## 🔮 Future Scope
-
-The project documentation includes ideas for future development. Potential areas for expansion include:
-
-- Multi-user authentication and role-based access.
-- Automated skill-to-opportunity matching.
-- Customisable reminders and notifications.
-- Connection pooling for database operations.
-- More advanced placement analytics.
-
-These are possible enhancements, not features currently implemented in CareerForge.
-
----
-
-## 👨‍💻 Author
-
-**Shivam Kumar**
-
-Java | JavaFX | MySQL | JDBC | Object-Oriented Programming
-
-<p align="left">
-  <a href="https://github.com/Shivam-044">
-    <img src="https://img.shields.io/badge/GitHub-Shivam--044-181717?style=for-the-badge&logo=github" alt="GitHub Profile">
-  </a>
-</p>
-
-**Repository:** [CareerForge — Career Development & Opportunity Management System](https://github.com/Shivam-044/Career-Development-Opportunity-Management-System)
-
----
-
-<p align="center">
-  <strong>CareerForge — Organise your preparation. Track your progress. Own your career journey.</strong>
-</p>
-
-<p align="center">
-  Built with Java 21 and JavaFX.
-</p>
+- A local MySQL server and valid application credentials are required.
+- The JAR is not a self-contained database distribution.
+- The JavaFX UI must be run in a graphical desktop environment.
+- No automatic job-portal scraping or application submission is provided.
