@@ -1,0 +1,41 @@
+name: CareerForge CI
+
+on:
+  push:
+    branches:
+      - main
+      - "careerforge-*"
+    paths:
+      - ".github/workflows/careerforge.yml"
+      - "career-development-opportunity-management-system/**"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/careerforge.yml"
+      - "career-development-opportunity-management-system/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test (Java 21)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: career-development-opportunity-management-system/pom.xml
+
+      - name: Build and run tests
+        run: mvn --batch-mode --no-transfer-progress -f career-development-opportunity-management-system/pom.xml clean verify
